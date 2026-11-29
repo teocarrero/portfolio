@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#e4ebf7; --paper2:#d5dff0; --ink:#16150f; --mute:#6b675a; --rule:#b8c6e0;
+  --paper:#e8eaec; --paper2:#d9dcdf; --ink:#16150f; --mute:#6b675a; --rule:#bfc4c9;
   --sig:#e5431a; --blue:#1d3a8a;
   --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 }
@@ -20,7 +20,7 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-web
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono)}
-/* fondo: red animada */
+/* fondo: frontal de switch con leds */
 #net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* nav */
@@ -365,15 +365,22 @@ cmd.addEventListener('keydown',e=>{
 });
 </script>
 <script>
-(()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let w,h,N=[],P=[];const dpr=Math.min(devicePixelRatio||1,2),D=160;
-function size(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(70,Math.round(w*h/20000));N=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,k:Math.random()<.12}))}
-function frame(){x.clearRect(0,0,w,h);const L=[];
-if(!rm)for(const a of N){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
-for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<D){L.push([a,b]);x.strokeStyle='rgba(29,58,138,'+(.22*(1-d/D))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
-for(const a of N){x.fillStyle=a.k?'rgba(229,67,26,.75)':'rgba(22,21,15,.35)';const s=a.k?5:3;x.fillRect(a.x-s/2,a.y-s/2,s,s)}
-if(!rm){if(L.length&&P.length<14&&Math.random()<.06)P.push({l:L[Math.random()*L.length|0],t:0});
-for(const p of P){p.t+=.012;const a=p.l[0],b=p.l[1];x.fillStyle='rgba(229,67,26,.9)';x.fillRect(a.x+(b.x-a.x)*p.t-2,a.y+(b.y-a.y)*p.t-2,4,4)}P=P.filter(p=>p.t<1);if(!document.hidden)requestAnimationFrame(frame)}}
-size();frame();addEventListener('resize',()=>{size();if(rm)frame()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rm)requestAnimationFrame(frame)});
+(()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const dpr=Math.min(devicePixelRatio||1,2);
+let w,h,P=[],st,mx=-999,my=-999;const CW=30,CH=42,G=12;
+function build(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;st=document.createElement('canvas');st.width=c.width;st.height=c.height;const s=st.getContext('2d');s.scale(dpr,dpr);P=[];
+const cols=Math.ceil(w/CW)+2,rows=Math.ceil(h/CH)+1;
+for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const px=q*CW+Math.floor(q/G)*14-8,py=r*CH+8;
+s.fillStyle='rgba(22,21,15,.05)';s.strokeStyle='rgba(22,21,15,.17)';s.lineWidth=1;s.beginPath();if(s.roundRect)s.roundRect(px+.5,py+12.5,18,14,2);else s.rect(px+.5,py+12.5,18,14);s.fill();s.stroke();
+s.fillStyle='rgba(22,21,15,.17)';s.fillRect(px+6,py+12,6,3);s.fillRect(px+3,py+20,12,1);
+s.fillStyle='rgba(22,21,15,.11)';s.fillRect(px+2,py+3,4,4);s.fillRect(px+12,py+3,4,4);
+P.push({a:px+4,b:px+14,y:py+5,x:px+9,yy:py+18,l:Math.random()<.35?.45:0,base:0,k:0});P[P.length-1].base=P[P.length-1].l}}
+function led(cx,cy,col,al){if(al<.03)return;x.fillStyle='rgba('+col+','+(al*.16)+')';x.fillRect(cx-5,cy-5,10,10);x.fillStyle='rgba('+col+','+Math.min(.95,al)+')';x.fillRect(cx-2,cy-2,4,4)}
+function frame(){x.clearRect(0,0,w,h);x.drawImage(st,0,0,w,h);
+if(!rm)for(let i=0;i<4;i++){const p=P[Math.random()*P.length|0];if(Math.random()<.55)p.l=1;else p.k=1}
+for(const p of P){if(!rm){if(Math.hypot(p.x-mx,p.yy-my)<80){p.l=Math.max(p.l,.95);p.k=Math.max(p.k,.8)}p.l=Math.max(p.base,p.l*.985);p.k*=.9}
+led(p.a,p.y,'47,158,91',p.l);led(p.b,p.y,'229,67,26',p.k)}
+if(!rm&&!document.hidden)requestAnimationFrame(frame)}
+build();frame();addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('resize',()=>{build();if(rm)frame()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rm)requestAnimationFrame(frame)});
 })();
 </script>
 </body>
