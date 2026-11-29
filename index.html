@@ -20,7 +20,8 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-web
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono)}
-/* fondo plano */
+/* fondo: red animada */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
@@ -137,6 +138,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
 </style>
 </head>
 <body id="top">
+<canvas id="net" aria-hidden="true"></canvas>
 
 <nav><div class="wrap">
   <a class="logo" href="#top">teo<b>.</b>carrero</a>
@@ -361,6 +363,18 @@ cmd.addEventListener('keydown',e=>{
   if(v==='clear'){out.innerHTML='';return}
   say(C[v]?C[v]().replace(/</g,'&lt;'):`${v.replace(/</g,'&lt;')}: comando no encontrado. Prueba "help".`,C[v]?'':'e');
 });
+</script>
+<script>
+(()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let w,h,N=[],P=[];const dpr=Math.min(devicePixelRatio||1,2),D=160;
+function size(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(70,Math.round(w*h/20000));N=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,k:Math.random()<.12}))}
+function frame(){x.clearRect(0,0,w,h);const L=[];
+if(!rm)for(const a of N){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<D){L.push([a,b]);x.strokeStyle='rgba(29,58,138,'+(.22*(1-d/D))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+for(const a of N){x.fillStyle=a.k?'rgba(229,67,26,.75)':'rgba(22,21,15,.35)';const s=a.k?5:3;x.fillRect(a.x-s/2,a.y-s/2,s,s)}
+if(!rm){if(L.length&&P.length<14&&Math.random()<.06)P.push({l:L[Math.random()*L.length|0],t:0});
+for(const p of P){p.t+=.012;const a=p.l[0],b=p.l[1];x.fillStyle='rgba(229,67,26,.9)';x.fillRect(a.x+(b.x-a.x)*p.t-2,a.y+(b.y-a.y)*p.t-2,4,4)}P=P.filter(p=>p.t<1);if(!document.hidden)requestAnimationFrame(frame)}}
+size();frame();addEventListener('resize',()=>{size();if(rm)frame()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rm)requestAnimationFrame(frame)});
+})();
 </script>
 </body>
 </html>
