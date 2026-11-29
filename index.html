@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f3efe6; --paper2:#eae5d8; --ink:#16150f; --mute:#6b675a; --rule:#cfc9b8;
+  --paper:#e3ebe6; --paper2:#d6e1da; --ink:#16150f; --mute:#6b675a; --rule:#b9c8be;
   --sig:#e5431a; --blue:#1d3a8a;
   --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 }
@@ -20,10 +20,7 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-web
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono)}
-/* grid de cuaderno muy sutil */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
-  background-size:40px 40px;opacity:.28}
+/* fondo plano */
 
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
@@ -266,20 +263,8 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
   <!-- 3 CV -->
   <a class="proj" href="https://github.com/teocarrero/CV-Teo-Carrero-Valls-p-gina-web" target="_blank" rel="noopener">
     <figure class="fig">
-      <div class="frame">
-        <svg viewBox="0 0 400 300" role="img" aria-label="Maqueta de una página web de currículum">
-          <g fill="none" stroke="#16150f" stroke-width="1.5" font-family="IBM Plex Mono,monospace" font-size="10">
-            <rect x="30" y="30" width="340" height="240"/><path d="M30 56H370"/>
-            <circle cx="46" cy="43" r="4"/><circle cx="60" cy="43" r="4"/><circle cx="74" cy="43" r="4"/>
-            <rect x="100" y="36" width="200" height="14" fill="#eae5d8"/>
-            <rect x="50" y="76" width="70" height="70" fill="#eae5d8"/>
-            <path d="M140 84H300" stroke-width="5"/><path d="M140 104H250" stroke="#e5431a" stroke-width="3"/><path d="M140 124H320M140 136H280" stroke="#cfc9b8"/>
-            <path d="M50 170H190M50 186H170M50 202H180M50 218H150" stroke="#cfc9b8"/>
-            <rect x="214" y="166" width="136" height="88" fill="#eae5d8"/><text x="282" y="214" text-anchor="middle" fill="#16150f" stroke="none">HTML · CSS</text>
-          </g>
-        </svg>
-      </div>
-      <figcaption>Fig. 3 — Maqueta de la página del currículum.</figcaption>
+      <div class="frame"><img src="https://raw.githubusercontent.com/teocarrero/CV-Teo-Carrero-Valls-p-gina-web/HEAD/Captura%20de%20pantalla%202026-05-06%20110926.png" alt="Captura de la web del curriculum" style="object-fit:cover;object-position:top" loading="lazy"></div>
+      <figcaption>Fig. 3 — Captura real de la página del currículum.</figcaption>
     </figure>
     <div>
       <div class="meta">// maquetado a mano</div>
