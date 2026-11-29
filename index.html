@@ -377,10 +377,9 @@ const k=(a>=L?1:0)|(b>=L?2:0)|(cc>=L?4:0)|(dd>=L?8:0);const S=T[k];if(!S.length)
 const P=e=>e===0?[x0+(L-a)/(b-a)*CS,y0]:e===1?[x0+CS,y0+(L-b)/(cc-b)*CS]:e===2?[x0+(L-dd)/(cc-dd)*CS,y0+CS]:[x0,y0+(L-a)/(dd-a)*CS];
 for(const s of S){const p=P(s[0]),q=P(s[1]);x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1])}}
 x.stroke()}}
-function upd(){tt=scrollY*.0011+performance.now()*.00004;draw()}
+function upd(){tt=.05;draw()}
 let q=0;const req=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;upd()})};
 size();upd();addEventListener('resize',()=>{size();upd()});
-if(!rm){addEventListener('scroll',req,{passive:true});setInterval(()=>{if(!document.hidden)req()},90)}
 })();
 </script>
 </body>
