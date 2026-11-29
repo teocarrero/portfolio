@@ -78,6 +78,7 @@ h3.k{font:500 12.5px var(--mono);color:var(--mute);margin:0 0 14px;text-transfor
 .legend{font:400 12px var(--mono);color:var(--mute);margin:-6px 0 34px}
 .legend b{color:var(--sig)}
 .chips.soft span{border-style:dashed;border-color:var(--mute);color:#3b392f}
+.chips.soft span.key{border-style:solid;border-color:var(--ink);color:var(--paper)}
 
 /* proyectos */
 .proj{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:44px 0;border-top:1px solid var(--rule);align-items:center}
@@ -173,7 +174,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
     <div>
       <h3 class="k">Stack</h3>
       <div class="chips" id="stack"></div>
-      <p class="legend"><b>★</b> = lo que más domino y uso en mis proyectos</p>
+      <p class="legend"><b>★</b> = lo que más domino y uso, y mis puntos fuertes</p>
       <h3 class="k">Soft skills</h3>
       <div class="chips soft" id="soft"></div>
     </div>
@@ -332,7 +333,8 @@ const stack=[...key,"DHT11","Arduino IDE","Obsidian","Git","HTML","CSS","JavaScr
 const soft=["trabajo en equipo","resolución de problemas","autodidacta","documentación","constancia","comunicación","adaptabilidad","inglés (Erasmus en Dublín)","atención al detalle","aprendizaje continuo"];
 document.getElementById('bars').innerHTML=skills.map(([n,v])=>`<li><span>${n}</span><span class="v">${v}%</span><span class="seg">${Array.from({length:20},(_,i)=>`<i class="${i<v/5?'on':''}"></i>`).join('')}</span></li>`).join('');
 document.getElementById('stack').innerHTML=stack.map(s=>`<span${key.includes(s)?' class="key"':''}>${s}</span>`).join('');
-document.getElementById('soft').innerHTML=soft.map(s=>`<span>${s}</span>`).join('');
+const keySoft=["trabajo en equipo","resolución de problemas","documentación","autodidacta"];
+document.getElementById('soft').innerHTML=soft.map(s=>`<span${keySoft.includes(s)?' class="key"':''}>${s}</span>`).join('');
 
 // demo sensor
 let T=22.7,H=51;
