@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#ecebe5; --paper2:#dfddd4; --ink:#16150f; --mute:#6b675a; --rule:#c9c6b8;
+  --paper:#ebe9f0; --paper2:#dedbe6; --ink:#16150f; --mute:#6b675a; --rule:#cbc7d6;
   --sig:#e5431a; --blue:#1d3a8a;
   --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 }
@@ -20,9 +20,8 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-web
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono)}
-/* fondo: traceroute que baja por el lateral */
-body{position:relative}
-#trace{position:absolute;left:0;top:0;pointer-events:none;z-index:-1;overflow:visible}
+/* fondo: curvas de nivel */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
@@ -139,7 +138,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
 </style>
 </head>
 <body id="top">
-<svg id="trace" aria-hidden="true"></svg>
+<canvas id="net" aria-hidden="true"></canvas>
 
 <nav><div class="wrap">
   <a class="logo" href="#top">teo<b>.</b>carrero</a>
@@ -366,25 +365,22 @@ cmd.addEventListener('keydown',e=>{
 });
 </script>
 <script>
-(()=>{const s=document.getElementById('trace');if(!s)return;const NS='http://www.w3.org/2000/svg';
-const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
-const base=mk('path',{fill:'none',stroke:'rgba(22,21,15,.28)','stroke-width':1.5,'stroke-dasharray':'2 7','stroke-linecap':'round'});
-const done=mk('path',{fill:'none',stroke:'rgba(22,21,15,.6)','stroke-width':1.5,'stroke-linecap':'round'});
-const hops=mk('g',{});const halo=mk('circle',{r:11,fill:'rgba(229,67,26,.18)'});const dot=mk('circle',{r:5,fill:'#e5431a'});
-let L=1;
-function layout(){const de=document.documentElement,w=de.clientWidth,H=de.scrollHeight;s.setAttribute('width',w);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+w+' '+H);
-const gut=Math.max(0,(w-1080)/2);const wide=gut>=150;const xl=wide?22:Math.max(12,gut-28),xr=w-xl;
-const tops=[...document.querySelectorAll('header.hero,section')].map(e=>Math.round(e.getBoundingClientRect().top+scrollY+70));
-const ys=[30,...tops,H-40];const pts=ys.map((y,i)=>[i%2?xr:xl,y]);
-let dd='M'+pts[0][0]+' '+pts[0][1];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],cy=(a[1]+b[1])/2;dd+=' C'+a[0]+' '+cy+' '+b[0]+' '+cy+' '+b[0]+' '+b[1]}
-base.setAttribute('d',dd);done.setAttribute('d',dd);L=done.getTotalLength();done.style.strokeDasharray=L;
-hops.textContent='';const names=['hero','skills','proyectos','terminal','contacto'];
-pts.forEach((p,i)=>{if(i===0||i===pts.length-1)return;const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',5);c.setAttribute('fill','#ecebe5');c.setAttribute('stroke','rgba(22,21,15,.65)');c.setAttribute('stroke-width',1.5);hops.appendChild(c);
-if(wide){const t=document.createElementNS(NS,'text');const left=p[0]<w/2;t.setAttribute('x',left?p[0]+12:p[0]-12);t.setAttribute('y',p[1]+4);t.setAttribute('text-anchor',left?'start':'end');t.setAttribute('font-family','IBM Plex Mono,monospace');t.setAttribute('font-size','11');t.setAttribute('fill','rgba(22,21,15,.5)');t.textContent='hop '+String(i).padStart(2,'0')+' · '+(i*3-1)+' ms';hops.appendChild(t)}});
-update()}
-function update(){const de=document.documentElement,m=de.scrollHeight-innerHeight,pr=m>0?Math.min(1,scrollY/m):0;done.style.strokeDashoffset=L*(1-pr);const pt=done.getPointAtLength(L*pr);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);halo.setAttribute('cx',pt.x);halo.setAttribute('cy',pt.y)}
-let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;update()})},{passive:true});
-addEventListener('resize',layout);addEventListener('load',layout);if(window.ResizeObserver)new ResizeObserver(layout).observe(document.body);layout();
+(()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CS=14,LV=11;let w,h,cols,rows,V,dpr=Math.min(devicePixelRatio||1,2),last=0,tt=0;
+const T=[[],[[3,0]],[[0,1]],[[3,1]],[[1,2]],[[3,0],[1,2]],[[0,2]],[[2,3]],[[2,3]],[[0,2]],[[0,1],[2,3]],[[1,2]],[[3,1]],[[0,1]],[[3,0]],[]];
+function size(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(w/CS)+1;rows=Math.ceil(h/CS)+1;V=new Float32Array((cols+1)*(rows+1))}
+function field(t){const s=.0042;for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const px=i*CS*s,py=j*CS*s;V[j*(cols+1)+i]=(Math.sin(px*1.3+t)+Math.sin(py*1.7-t*.8)+Math.sin((px+py)*1.1+t*.6)+Math.sin(Math.hypot(px-2.2,py-1.4)*2.2-t*.5)+Math.sin(px*2.9-py*2.1+t*.3)*.5)/4.5}}
+function draw(){x.clearRect(0,0,w,h);field(tt);
+for(let l=0;l<LV;l++){const L=-.8+l*(1.6/(LV-1)),key=l%5===2;x.strokeStyle=key?'rgba(229,67,26,.42)':'rgba(29,58,138,'+(.12+.04*(l%2))+')';x.lineWidth=key?1.6:1;x.beginPath();
+for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=V[j*(cols+1)+i],b=V[j*(cols+1)+i+1],cc=V[(j+1)*(cols+1)+i+1],dd=V[(j+1)*(cols+1)+i];
+const k=(a>=L?1:0)|(b>=L?2:0)|(cc>=L?4:0)|(dd>=L?8:0);const S=T[k];if(!S.length)continue;const x0=i*CS,y0=j*CS;
+const P=e=>e===0?[x0+(L-a)/(b-a)*CS,y0]:e===1?[x0+CS,y0+(L-b)/(cc-b)*CS]:e===2?[x0+(L-dd)/(cc-dd)*CS,y0+CS]:[x0,y0+(L-a)/(dd-a)*CS];
+for(const s of S){const p=P(s[0]),q=P(s[1]);x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1])}}
+x.stroke()}}
+function upd(){tt=scrollY*.0011+performance.now()*.00004;draw()}
+let q=0;const req=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;upd()})};
+size();upd();addEventListener('resize',()=>{size();upd()});
+if(!rm){addEventListener('scroll',req,{passive:true});setInterval(()=>{if(!document.hidden)req()},90)}
 })();
 </script>
 </body>
