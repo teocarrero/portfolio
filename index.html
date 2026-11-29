@@ -367,7 +367,7 @@ cmd.addEventListener('keydown',e=>{
 <script>
 (()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const dpr=Math.min(devicePixelRatio||1,2);
 let w,h,P=[],st,mx=-999,my=-999;const CW=30,CH=42,G=12;
-function build(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;st=document.createElement('canvas');st.width=c.width;st.height=c.height;const s=st.getContext('2d');s.scale(dpr,dpr);P=[];
+function build(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);st=document.createElement('canvas');st.width=c.width;st.height=c.height;const s=st.getContext('2d');s.scale(dpr,dpr);P=[];
 const cols=Math.ceil(w/CW)+2,rows=Math.ceil(h/CH)+1;
 for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const px=q*CW+Math.floor(q/G)*14-8,py=r*CH+8;
 s.fillStyle='rgba(22,21,15,.05)';s.strokeStyle='rgba(22,21,15,.17)';s.lineWidth=1;s.beginPath();if(s.roundRect)s.roundRect(px+.5,py+12.5,18,14,2);else s.rect(px+.5,py+12.5,18,14);s.fill();s.stroke();
