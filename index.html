@@ -143,8 +143,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
   <ul>
     <li><a href="#skills">skills</a></li>
     <li><a href="#projects">proyectos</a></li>
-    <li><a href="#path">trayectoria</a></li>
-    <li><a href="#terminal">terminal</a></li>
+        <li><a href="#terminal">terminal</a></li>
     <li><a href="#contact">contacto</a></li>
   </ul>
 </div></nav>
@@ -291,21 +290,8 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
   <!-- 5 Servidor -->
   <a class="proj" href="https://github.com/teocarrero/Muntatge-i-desmuntatge-d-un-servidor" target="_blank" rel="noopener">
     <figure class="fig">
-      <div class="frame">
-        <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de un servidor en rack visto desde delante">
-          <g fill="none" stroke="#16150f" stroke-width="1.5" font-family="IBM Plex Mono,monospace" font-size="10">
-            <rect x="40" y="70" width="320" height="64" fill="#fbf9f3"/>
-            <rect x="52" y="82" width="52" height="40" fill="#eae5d8"/><rect x="112" y="82" width="52" height="40" fill="#eae5d8"/><rect x="172" y="82" width="52" height="40" fill="#eae5d8"/>
-            <path d="M58 94H98M58 102H98M58 110H98M118 94H158M118 102H158M118 110H158M178 94H218M178 102H218M178 110H218" stroke="#cfc9b8"/>
-            <circle cx="320" cy="94" r="5" fill="#e5431a" stroke="#e5431a"/><circle cx="338" cy="94" r="5"/>
-            <path d="M296 114H344"/>
-            <rect x="40" y="150" width="320" height="64" fill="#fbf9f3"/>
-            <path d="M60 170H180M60 184H150" stroke="#cfc9b8"/><circle cx="320" cy="182" r="5"/>
-            <rect x="40" y="230" width="320" height="22" fill="#16150f"/><text x="200" y="245" text-anchor="middle" fill="#f3efe6" stroke="none">montaje → desmontaje</text>
-          </g>
-        </svg>
-      </div>
-      <figcaption>Fig. 5 — Servidor en rack, vista frontal (dibujo).</figcaption>
+      <div class="frame"><img src="servidor.jpg" alt="Piezas de un servidor HP desmontadas sobre una mesa" style="object-fit:cover" loading="lazy"></div>
+      <figcaption>Fig. 5 — Componentes del servidor tras el desmontaje.</figcaption>
     </figure>
     <div>
       <div class="meta">// hardware</div>
@@ -316,18 +302,9 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
   </a>
 </div></section>
 
-<section id="path"><div class="wrap">
-  <div class="sh"><span class="n">03 / trayectoria</span><h2>Camino <em>recorrido</em></h2></div>
-  <ul class="tl">
-    <li><span class="d">2025 → 2027</span><div><h4>CFGS ASIX · La Salle Gràcia</h4><p>Administración de Sistemas Informáticos en Red. Módulo de redes con preparación CCNA, proyecto de ciclo en grupo y prácticas de IoT.</p></div></li>
-    <li><span class="d">Junio a agosto</span><div><h4>Erasmus en Dublín</h4><p>Estancia Erasmus en Dublín (Irlanda): experiencia internacional y práctica del inglés en un entorno profesional.</p></div></li>
-    <li class="now"><span class="d">Prácticas · actualidad</span><div><h4>AWERTY | Servicios Informáticos</h4><p>Realizo mis prácticas en esta empresa de servicios informáticos.</p></div></li>
-    <li><span class="d">Siguiente</span><div><h4>Terminar ASIX y crecer en sistemas y redes</h4><p>Quiero seguir aprendiendo en un equipo real de IT.</p></div></li>
-  </ul>
-</div></section>
 
 <section id="terminal"><div class="wrap">
-  <div class="sh"><span class="n">04 / terminal</span><h2>Pregúntale <em>a mi terminal</em></h2></div>
+  <div class="sh"><span class="n">03 / terminal</span><h2>Pregúntale <em>a mi terminal</em></h2></div>
   <div class="term" onclick="document.getElementById('cmd').focus()">
     <div class="bar"><i></i><i></i><i></i><span>teo@asix: ~</span></div>
     <div id="out"></div>
@@ -336,7 +313,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <div class="sh"><span class="n">05 / contacto</span><h2>¿Hablamos<em>?</em></h2></div>
+  <div class="sh"><span class="n">04 / contacto</span><h2>¿Hablamos<em>?</em></h2></div>
   <p>Si buscas a alguien con ganas de aprender, que documenta lo que hace y que no se rinde hasta que el ping responde, escríbeme.</p>
   <div class="cta">
     <a class="btn fill" href="https://www.linkedin.com/in/teo-carrero-valls-b83723320" target="_blank" rel="noopener">Conectar en LinkedIn ↗</a>
@@ -369,12 +346,11 @@ const out=document.getElementById('out'),cmd=document.getElementById('cmd');
 const say=(s,c)=>{out.insertAdjacentHTML('beforeend',`<div${c?` class="${c}"`:''}>${s}</div>`);out.scrollTop=out.scrollHeight};
 say('Bienvenido. Escribe "help" para ver los comandos.');
 const C={
-  help:()=>'comandos: whoami · skills · projects · path · contact · ping · clear',
+  help:()=>'comandos: whoami · skills · projects · contact · ping · clear',
   whoami:()=>'Teo Carrero Valls · 2º ASIX (La Salle Gràcia) · prácticas en AWERTY',
   skills:()=>skills.map(s=>s[0]+' '+s[1]+'%').join('\n'),
   projects:()=>'1. Práctica IoT · Home Assistant\n2. Infraestructura para una asociación\n3. CV en formato web\n4. Base de datos para una peluquería\n5. Montaje y desmontaje de un servidor',
-  path:()=>'2025→2027 ASIX · Erasmus en Dublín · prácticas en AWERTY · siguiente: seguir creciendo en sistemas y redes',
-  contact:()=>'linkedin.com/in/teo-carrero-valls-b83723320 · github.com/teocarrero',
+    contact:()=>'linkedin.com/in/teo-carrero-valls-b83723320 · github.com/teocarrero',
   ping:()=>'64 bytes from teo: icmp_seq=1 ttl=64 time=0.4 ms  (el ping responde)',
 };
 cmd.addEventListener('keydown',e=>{
